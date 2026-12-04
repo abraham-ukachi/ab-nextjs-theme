@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.11](https://github.com/abraham-ukachi/ab-nextjs-theme/compare/v0.3.10...v0.3.11) (2026-12-04)
+
+### Changed
+
+* ⬆️ **Accepts `ab-nextjs-icons` `^0.2.4 || ^0.3.0`** as a required peer (was `^0.2.4`). The only import, `css/typography.css` → `ab-nextjs-icons/css/material-icons.css`, resolves on both the 0.2.x file layout (no `exports` map) and the 0.3.x `exports` map (`./css/*`), so this is a non-breaking patch. The dev dependency is now `^0.3.1`. No D33 `minimumReleaseAgeExclude` pin: 0.3.1's release-age window cleared at 2026-12-04 01:07:44 Paris (00:07:44Z).
+
 ## [0.3.10](https://github.com/abraham-ukachi/ab-nextjs-theme/compare/v0.3.9...v0.3.10) (2026-11-12)
 
 * Normalize the changelog format and backfill missing entries.
