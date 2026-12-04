@@ -120,12 +120,14 @@ describe('0.3.2 (c): only the Ab layout aside is laid out 🧱', () => {
   })
 })
 
-describe('0.3.2 (d): one ab-nextjs-icons (^0.2.3) 🔣', () => {
-  it('depends on ab-nextjs-icons ^0.2.3 and the lockfile has no 0.1.x copy', () => {
+describe('0.3.2 (d): one ab-nextjs-icons (no 0.1.x) 🔣', () => {
+  it('peers a range that still includes 0.2.4 and the lockfile has no 0.1.x copy', () => {
     const pkg = JSON.parse(read('package.json')) // 📦
-    expect(pkg.peerDependencies['ab-nextjs-icons']).toBe('^0.2.4') // 🤝 0.3.4: peer (G20), ^0.2.4 once it was on npm
+    // 🤝 0.3.11: still accepts the 0.3.4 G20 floor (^0.2.4) and also 0.3.x
+    expect(pkg.peerDependencies['ab-nextjs-icons']).toMatch(/\^0\.2\.4/) // 🤝
     const versions = [...read('pnpm-lock.yaml').matchAll(/^ {2}ab-nextjs-icons@([\d.]+):/gm)].map((m) => m[1]) // 🔒
-    expect(versions).toEqual(['0.2.4']) // 🔒 one copy
+    expect(versions).toHaveLength(1) // 🔒 one copy
+    expect(versions[0]).not.toMatch(/^0\.1\./) // 🚫 no leftover 0.1.x
   })
 
   it('still imports the material-icons stylesheet icons 0.2.3 ships', () => {

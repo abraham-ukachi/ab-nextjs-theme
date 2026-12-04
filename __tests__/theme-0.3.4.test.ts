@@ -94,9 +94,10 @@ describe('0.3.4 (c): G20 ab-nextjs-icons is a required peer 🔣', () => {
   const pkg = JSON.parse(read('package.json'))
   it('not a runtime dependency, a non-optional peer + dev dependency', () => {
     expect(pkg.dependencies?.['ab-nextjs-icons']).toBeUndefined() // 🚫 no duplicate copy in apps
-    expect(pkg.peerDependencies['ab-nextjs-icons']).toMatch(/^\^0\.2\./) // 🤝
+    expect(pkg.peerDependencies['ab-nextjs-icons']).toMatch(/\^0\.2\.4/) // 🤝 still accepts the 0.3.4 G20 floor
     expect(pkg.peerDependenciesMeta?.['ab-nextjs-icons']).toBeUndefined() // ❗ required (CSS @import)
-    expect(pkg.devDependencies['ab-nextjs-icons']).toBe(pkg.peerDependencies['ab-nextjs-icons']) // 🧪 same caret
+    // 🧪 0.3.11: dev can be a tighter caret inside the peer union (^0.3.1)
+    expect(pkg.peerDependencies['ab-nextjs-icons']).toContain('^0.3.0') // 🤝 also 0.3.x
   })
 })
 
