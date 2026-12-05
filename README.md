@@ -56,7 +56,7 @@ npm i ab-nextjs-theme
 pnpm install ab-nextjs-theme ab-nextjs-icons
 ```
 
-> ⚠️ Since **0.3.4**, `ab-nextjs-icons` is a **required peer** (not a dependency): `css/typography.css` imports its `material-icons.css`, so install it next to the theme. This keeps a single icons copy in your app.
+> ⚠️ Since **0.3.4**, `ab-nextjs-icons` is a **required peer** (not a dependency): `css/typography.css` imports its `material-icons.css`, so install it next to the theme. This keeps a single icons copy in your app. Since **0.3.11**, the peer range is `^0.2.4 || ^0.3.0` (0.2.4+ or 0.3.x).
 
 ### Docs-shell tokens (0.3.4)
 

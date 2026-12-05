@@ -47,10 +47,17 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const read = (rel: string) => readFileSync(join(root, rel), 'utf8')
 
-/** 🎯 the sibling ranges theme 0.3.4 builds on (carets, peer == dev). */
-const WANT: Record<string, string> = {
+/** 🎯 sibling peer ranges theme 0.3.11 ships (icons is a union; fonts/animations stay carets). */
+const PEER_WANT: Record<string, string> = {
   'ab-nextjs-fonts': '^0.2.6', // ⌨️ Roboto Mono (D29 a)
-  'ab-nextjs-icons': '^0.2.4', // 🔣 G20 peer
+  'ab-nextjs-icons': '^0.2.4 || ^0.3.0', // 🔣 0.3.11: 0.2.4+ or 0.3.x (required)
+  'ab-nextjs-animations': '^0.2.1', // 🎞️
+}
+
+/** 🧪 devDependencies: icons uses the 0.3.1 caret we install and test against. */
+const DEV_WANT: Record<string, string> = {
+  'ab-nextjs-fonts': '^0.2.6', // ⌨️
+  'ab-nextjs-icons': '^0.3.1', // 🧪 0.3.11
   'ab-nextjs-animations': '^0.2.1', // 🎞️
 }
 
@@ -76,7 +83,7 @@ describe('release age + sibling ranges 📦', () => {
     expect(readExcludes(read('pnpm-workspace.yaml')).sort()).toEqual(Object.keys(ALLOWED_EXCLUDES).sort()) // 🎯 no more, no fewer
     for (const e of Object.keys(ALLOWED_EXCLUDES)) {
       const [name, version] = e.split('@') // ✂️
-      expect(WANT[name], e).toBe(`^${version}`) // 📌 the exclude is the floor of the range we ship
+      expect(DEV_WANT[name], e).toBe(`^${version}`) // 📌 the exclude is the floor of the range we install
       expect(read('pnpm-lock.yaml'), e).toContain(`${name}@${version}:`) // 🔒 and the lockfile resolved it
     }
   })
@@ -89,9 +96,11 @@ describe('release age + sibling ranges 📦', () => {
 
   const pkg = JSON.parse(read('package.json')) // 📦
 
-  it('peer + dev ranges are matching carets; icons is required', () => {
-    for (const [name, range] of Object.entries(WANT)) {
+  it('peer + dev ranges match the 0.3.11 wants; icons is required', () => {
+    for (const [name, range] of Object.entries(PEER_WANT)) {
       expect(pkg.peerDependencies[name], name).toBe(range) // 🤝 peer
+    }
+    for (const [name, range] of Object.entries(DEV_WANT)) {
       expect(pkg.devDependencies[name], name).toBe(range) // 🧪 dev
     }
     expect(pkg.peerDependenciesMeta?.['ab-nextjs-icons']).toBeUndefined() // 🚫 optional
