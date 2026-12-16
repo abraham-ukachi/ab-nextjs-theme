@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.12](https://github.com/abraham-ukachi/ab-nextjs-theme/compare/v0.3.11...v0.3.12) (2026-12-16)
+
+### Bug Fixes
+
+* 🖱️ **Hover styles only on hover-capable pointers:** every `:hover` style in `css/styles.css` and `css/prose.css` now sits inside `@media (hover: hover)`, so a tap no longer leaves a sticky hover on touch screens. `:focus`, `:focus-visible` and `:active` styles stay outside the query. Rules that mixed hover with focus or with the selected state were split, so keyboard focus and the selected option still apply on every pointer.
+* 🎨 **Autofill unchanged:** `input:-webkit-autofill:hover` in `css/colors.css` keeps the autofill colours while the field is hovered. It is not a hover style, so it stays outside the query.
+
 ## [0.3.11](https://github.com/abraham-ukachi/ab-nextjs-theme/compare/v0.3.10...v0.3.11) (2026-12-04)
 
 ### Changed

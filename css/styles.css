@@ -499,9 +499,12 @@ header.is-sticky > .app-bar.sticky {
   font-weight: bold;
 }
 
-.app-bar a.title-wrapper:hover,
-.AppBar a.TitleWrapper:hover {
-  opacity: var(--opacity-text-active);
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  .app-bar a.title-wrapper:hover,
+  .AppBar a.TitleWrapper:hover {
+    opacity: var(--opacity-text-active);
+  }
 }
 
 .app-bar a.title-wrapper[data-active="true"],
@@ -524,11 +527,14 @@ header.is-sticky > .app-bar.sticky {
   opacity: var(--opacity-md-icon-inactive);
 }
 
-.app-bar a[role="button"]:hover,
-.AppBar a[role="button"]:hover {
-  color: var(--primary-color);
-  opacity: var(--opacity-md-active);
-  text-decoration: none;
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  .app-bar a[role="button"]:hover,
+  .AppBar a[role="button"]:hover {
+    color: var(--primary-color);
+    opacity: var(--opacity-md-active);
+    text-decoration: none;
+  }
 }
 
 
@@ -640,10 +646,13 @@ header.is-sticky > .app-bar.sticky {
   opacity: var(--opacity-md-icon-inactive);
 }
 
-#appBar a[role="button"]:hover {
-  color: var(--primary-color);
-  opacity: var(--opacity-md-active);
-  text-decoration: none;
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  #appBar a[role="button"]:hover {
+    color: var(--primary-color);
+    opacity: var(--opacity-md-active);
+    text-decoration: none;
+  }
 }
 
 /* Nav Bar Styles & footer of Main */
@@ -793,16 +802,22 @@ button.icon-button, a[role="icon-button"], a[role="like-button"] {
   user-select: none;
 }
 
-button.icon-button.go-back-btn:hover::before, a[role="icon-button"].go-back-btn:hover::before,
-a[role="like-button"].go-back-btn:hover::before {
-  background: none !important;
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  button.icon-button.go-back-btn:hover::before, a[role="icon-button"].go-back-btn:hover::before,
+  a[role="like-button"].go-back-btn:hover::before {
+    background: none !important;
+  }
 }
 
-/* Hover over Icon-Button */
-button.icon-button:not(:disabled):hover,
-a[role="icon-button"]:not(:disabled):hover,
-a[role="like-button"]:not(:disabled):hover {
-  opacity: var(--icon-button-hover-opacity, var(--opacity-md-active));
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  /* Hover over Icon-Button */
+  button.icon-button:not(:disabled):hover,
+  a[role="icon-button"]:not(:disabled):hover,
+  a[role="like-button"]:not(:disabled):hover {
+    opacity: var(--icon-button-hover-opacity, var(--opacity-md-active));
+  }
 }
 
 /* Whenever Icon-Buttons gain focus */
@@ -1133,11 +1148,19 @@ input[data-type="submit"], button[data-type="outlined"]:not(.AbButton), a[role="
 }
 
 
-/* Whenever a button that expands is hovered and/or gains focus */
-button[data-type="outlined"][data-expands="true"]:hover, a[role="button"][data-type="outlined"][data-expands="true"]:hover,
+/* ⌨️ Whenever a button that expands gains keyboard focus (every pointer, 0.3.12 split the hover part out) */
 button[data-type="outlined"][data-expands="true"]:focus-visible, a[role="button"][data-type="outlined"][data-expands="true"]:focus-visible,
-button.icon-button[data-expands="true"]:hover, button.icon-button[data-expands="true"]:focus-visible {
+button.icon-button[data-expands="true"]:focus-visible {
   transform: scale(1.1);
+}
+
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  /* 🖱️ Whenever a button that expands is hovered */
+  button[data-type="outlined"][data-expands="true"]:hover, a[role="button"][data-type="outlined"][data-expands="true"]:hover,
+  button.icon-button[data-expands="true"]:hover {
+    transform: scale(1.1);
+  }
 }
 
 /* Whenever a button that shrinks is pressed */
@@ -1148,15 +1171,18 @@ button.icon-button[data-shrinks="true"]:active {
 
 
 
-/* Outlined Button on hover */
-button[data-type="outlined"]:hover, a[role="button"][data-type="outlined"]:hover,
-input[data-type="submit"]:hover {
-  --material-icon-color: var(--ab-button-text-color-hover, var(--primary-color));
-  --ab-button-background-color: var(--ab-button-background-color-hover, transparent);
-  --ab-button-text-color: var(--ab-button-text-color-hover, var(--primary-color));
-  --ab-button-outline-color: var(--ab-button-outline-color-hover, var(--primary-color));
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  /* Outlined Button on hover */
+  button[data-type="outlined"]:hover, a[role="button"][data-type="outlined"]:hover,
+  input[data-type="submit"]:hover {
+    --material-icon-color: var(--ab-button-text-color-hover, var(--primary-color));
+    --ab-button-background-color: var(--ab-button-background-color-hover, transparent);
+    --ab-button-text-color: var(--ab-button-text-color-hover, var(--primary-color));
+    --ab-button-outline-color: var(--ab-button-outline-color-hover, var(--primary-color));
 
-  opacity: 1;
+    opacity: 1;
+  }
 }
 
 /* Whenever a outlined button gains focus */
@@ -1210,11 +1236,19 @@ button[data-type="contained"]:not(.AbButton), a[role="button"][data-type="contai
   height: var(--ab-button-height, fit-content);
 }
 
-/* Whenever a button that expands is hovered and/or gains focus */
-button[data-type="contained"][data-expands="true"]:hover, a[role="button"][data-type="contained"][data-expands="true"]:hover,
+/* ⌨️ Whenever a button that expands gains keyboard focus (every pointer, 0.3.12 split the hover part out) */
 button[data-type="contained"][data-expands="true"]:focus-visible, a[role="button"][data-type="contained"][data-expands="true"]:focus-visible,
-button.icon-button[data-expands="true"]:hover, button.icon-button[data-expands="true"]:focus-visible {
+button.icon-button[data-expands="true"]:focus-visible {
   transform: scale(1.1);
+}
+
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  /* 🖱️ Whenever a button that expands is hovered */
+  button[data-type="contained"][data-expands="true"]:hover, a[role="button"][data-type="contained"][data-expands="true"]:hover,
+  button.icon-button[data-expands="true"]:hover {
+    transform: scale(1.1);
+  }
 }
 
 /* Whenever a button that shrinks is pressed */
@@ -1225,13 +1259,16 @@ button.icon-button[data-shrinks="true"]:active {
 
 
 
-/* Contained Button on hover */
-button[data-type="contained"]:hover, a[role="button"][data-type="contained"]:hover {
-  --material-icon-color: var(--ab-button-text-color-hover, var(--on-primary-color)); /* 🎨 icon follows the label */
-  --ab-button-background-color: var(--ab-button-background-color-hover, var(--primary-color));
-  --ab-button-text-color: var(--ab-button-text-color-hover, var(--on-primary-color));
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  /* Contained Button on hover */
+  button[data-type="contained"]:hover, a[role="button"][data-type="contained"]:hover {
+    --material-icon-color: var(--ab-button-text-color-hover, var(--on-primary-color)); /* 🎨 icon follows the label */
+    --ab-button-background-color: var(--ab-button-background-color-hover, var(--primary-color));
+    --ab-button-text-color: var(--ab-button-text-color-hover, var(--on-primary-color));
 
-  text-decoration: none;
+    text-decoration: none;
+  }
 }
 
 /* Whenever a contained button gains focus */
@@ -1282,12 +1319,15 @@ button[data-type="filled"]:not(.AbButton), a[role="button"][data-type="filled"]:
   height: var(--ab-button-height, fit-content);
 }
 
-/* 🖱️ Filled on hover: an 8% on-primary state layer over the bronze */
-button[data-type="filled"]:not(:disabled, [aria-disabled="true"]):hover,
-a[role="button"][data-type="filled"]:not([aria-disabled="true"]):hover {
-  background: var(--ab-button-background-color-hover, color-mix(in srgb, var(--md-sys-color-on-primary) 8%, var(--md-sys-color-primary)));
-  box-shadow: 0 1px 3px rgb(0 0 0 / 24%);
-  text-decoration: none;
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  /* 🖱️ Filled on hover: an 8% on-primary state layer over the bronze */
+  button[data-type="filled"]:not(:disabled, [aria-disabled="true"]):hover,
+  a[role="button"][data-type="filled"]:not([aria-disabled="true"]):hover {
+    background: var(--ab-button-background-color-hover, color-mix(in srgb, var(--md-sys-color-on-primary) 8%, var(--md-sys-color-primary)));
+    box-shadow: 0 1px 3px rgb(0 0 0 / 24%);
+    text-decoration: none;
+  }
 }
 
 /* ⌨️ Filled on keyboard focus: 12% state layer + a visible ring */
@@ -1353,11 +1393,19 @@ button[data-type="text"]::before, a[role="button"][data-type="text"]::before {
 }
 
 
-/* Whenever a button that expands is hovered and/or gains focus */
-button[data-type="text"][data-expands="true"]:hover, a[role="button"][data-type="text"][data-expands="true"]:hover,
+/* ⌨️ Whenever a button that expands gains keyboard focus (every pointer, 0.3.12 split the hover part out) */
 button[data-type="text"][data-expands="true"]:focus-visible, a[role="button"][data-type="text"][data-expands="true"]:focus-visible,
-button.icon-button[data-expands="true"]:hover, button.icon-button[data-expands="true"]:focus-visible {
+button.icon-button[data-expands="true"]:focus-visible {
   transform: scale(1.1);
+}
+
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  /* 🖱️ Whenever a button that expands is hovered */
+  button[data-type="text"][data-expands="true"]:hover, a[role="button"][data-type="text"][data-expands="true"]:hover,
+  button.icon-button[data-expands="true"]:hover {
+    transform: scale(1.1);
+  }
 }
 
 /* Whenever a button that shrinks is pressed */
@@ -1368,13 +1416,16 @@ button.icon-button[data-shrinks="true"]:active {
 
 
 
-/* Text Button on hover */
-button[data-type="text"]:hover, a[role="button"][data-type="text"]:hover {
-  --material-icon-color: var(--ab-button-text-color-hover, var(--primary-color)); /* 🎨 icon follows the label */
-  --ab-button-background-color: var(--ab-button-background-color-hover, var(--primary-color));
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  /* Text Button on hover */
+  button[data-type="text"]:hover, a[role="button"][data-type="text"]:hover {
+    --material-icon-color: var(--ab-button-text-color-hover, var(--primary-color)); /* 🎨 icon follows the label */
+    --ab-button-background-color: var(--ab-button-background-color-hover, var(--primary-color));
 
-  text-decoration: none;
-  color: var(--ab-button-text-color-hover, var(--primary-color));
+    text-decoration: none;
+    color: var(--ab-button-text-color-hover, var(--primary-color));
+  }
 }
 
 /* Whenever a text button gains focus */
@@ -1580,14 +1631,20 @@ menu > li.menu-item {
   opacity: var(--opacity-text-inactive);
 }
 
-menu > li.menu-item:hover {
-  background: rgb(0 0 0 / var(--opacity-menu-item));
-  opacity: var(--opacity-text-active);
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  menu > li.menu-item:hover {
+    background: rgb(0 0 0 / var(--opacity-menu-item));
+    opacity: var(--opacity-text-active);
+  }
 }
 
-menu > li.menu-item:hover > a {
-  text-decoration: none;
-  cursor: pointer;
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  menu > li.menu-item:hover > a {
+    text-decoration: none;
+    cursor: pointer;
+  }
 }
 
 /* Button in Menu-Item */
@@ -1653,10 +1710,13 @@ button.fab {
   z-index: 100;
 }
 
-/* Hovered FAB */
-button.fab:hover {
-  --button-background-color-hover: var(--primary-container-color);
-  --material-icon-color: var(--on-primary-container-color);
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  /* Hovered FAB */
+  button.fab:hover {
+    --button-background-color-hover: var(--primary-container-color);
+    --material-icon-color: var(--on-primary-container-color);
+  }
 }
 
 /* Focused FAB */
@@ -1682,8 +1742,12 @@ button.fab:focus-visible {
 }
 
 /* Hover over default links - A */
-:where(a):hover {
-  text-decoration: underline;
+
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  :where(a):hover {
+    text-decoration: underline;
+  }
 }
 }
 
@@ -1764,11 +1828,23 @@ a.nav-link .material-symbols-rounded {
   fill: inherit !important;
 }
 
-a.nav-link:hover, a.nav-link:focus {
+/* ⌨️ Focused nav link (every pointer) */
+a.nav-link:focus {
  --app-logo-opacity: 1;
 
  opacity: var(--nav-icon-opacity, 1);
  text-decoration: none;
+}
+
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  /* 🖱️ Hovered nav link */
+  a.nav-link:hover {
+   --app-logo-opacity: 1;
+
+   opacity: var(--nav-icon-opacity, 1);
+   text-decoration: none;
+  }
 }
 
 /* Nav Icons */
@@ -1823,9 +1899,12 @@ em {
   transition: background 0.2s ease-in-out, opacity 0.2s ease-in-out;
 }
 
-.link-item:hover > a::before,
-.link-item:hover > button::before {
-  opacity: var(--opacity-list-item-hover);
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  .link-item:hover > a::before,
+  .link-item:hover > button::before {
+    opacity: var(--opacity-list-item-hover);
+  }
 }
 
 .link-item[data-active="true"] > a,
@@ -1969,10 +2048,19 @@ ul.select-list li[data-selected="true"] > .icon {
   animation: fadeIn ease 0.5s 0.5s forwards;
 }
 
-ul.select-list li:hover,
+/* ✅ Selected option (every pointer) */
 ul.select-list li[data-selected="true"] {
   font-weight: bold;
   opacity: var(--opacity-text-active);
+}
+
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  /* 🖱️ Hovered option */
+  ul.select-list li:hover {
+    font-weight: bold;
+    opacity: var(--opacity-text-active);
+  }
 }
 
 
@@ -2019,8 +2107,11 @@ ul.select-list li[data-selected="true"] {
   transition: background 0.2s ease-in-out, opacity 0.2s ease-in-out;
 }
 
-.filter-item:hover::before {
-  opacity: var(--opacity-filter-item-hover);
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  .filter-item:hover::before {
+    opacity: var(--opacity-filter-item-hover);
+  }
 }
 
 
@@ -2254,8 +2345,11 @@ ul.chips > li.chip {
   transition: background-color 0.2s ease-in-out;
 }
 
-ul.chips > li.chip:hover::before {
-  opacity: var(--chip-background-opacity-hover, 0.6);
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  ul.chips > li.chip:hover::before {
+    opacity: var(--chip-background-opacity-hover, 0.6);
+  }
 }
 
 
@@ -2278,9 +2372,12 @@ li.chip span {
   opacity: var(--opacity-text-active);
 }
 
-ul.chips > li.chip:hover span,
-ul.chips > li.chip[data-selected="true"]:hover span {
-  opacity: 1;
+/* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+@media (hover: hover) {
+  ul.chips > li.chip:hover span,
+  ul.chips > li.chip[data-selected="true"]:hover span {
+    opacity: 1;
+  }
 }
 
 
@@ -2528,8 +2625,11 @@ ul.chips > li.chip[data-selected="true"]:hover span {
     font-size: 2rem;
   }
 
-  .link-item[data-expands="true"]:not([data-active="true"]):hover {
-    transform: scale(1.05) translateY(5px);
+  /* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+  @media (hover: hover) {
+      .link-item[data-expands="true"]:not([data-active="true"]):hover {
+        transform: scale(1.05) translateY(5px);
+      }
   }
 
 

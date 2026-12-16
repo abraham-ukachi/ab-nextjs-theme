@@ -51,7 +51,8 @@ describe('0.3.5: bare element rules live in @layer base (Tailwind utilities win)
     expect(css.match(/@layer base \{/g)).toHaveLength(1)
   })
   it('styles.css: the bare a / a:hover rules are layered too', () => {
-    expect(read('css/styles.css')).toMatch(/@layer base \{\s*:where\(a\) \{[^}]*\}\s*:where\(a\):hover \{[^}]*\}\s*\}/)
+    // 🖱️ 0.3.12: the :where(a):hover rule now sits in @media (hover: hover), still inside @layer base
+    expect(read('css/styles.css')).toMatch(/@layer base \{\s*:where\(a\) \{[^}]*\}\s*(?:\/\*[\s\S]*?\*\/\s*)?@media \(hover: hover\) \{\s*:where\(a\):hover \{[^}]*\}\s*\}\s*\}/)
   })
 })
 
