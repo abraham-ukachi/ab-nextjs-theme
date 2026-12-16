@@ -99,7 +99,10 @@
     text-underline-offset: 0.2em; /* ↕️ */
   }
 
-  .ab-prose :where(a):not(:where(.ab-prose-none *)):hover { text-decoration-thickness: 2px; } /* 🖱️ */
+  /* 🖱️ 0.3.12: hover only where the pointer can hover, so a tap leaves no sticky hover on touch */
+  @media (hover: hover) {
+    .ab-prose :where(a):not(:where(.ab-prose-none *)):hover { text-decoration-thickness: 2px; } /* 🖱️ */
+  }
 
   .ab-prose :where(a):not(:where(.ab-prose-none *)):focus-visible {
     border-radius: 2px; /* 🟢 */
